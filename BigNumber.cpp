@@ -1,58 +1,64 @@
 #include "BigNumber.h"
 #include <iostream>
+#include <cstdlib>
+
 using namespace std;
 
-bool BigNumber::setValue(string v)
+bool BigNumber::setNumber(string value)
 {
-    for (char c : v)
+    for (char c : value)
+    {
         if (!isdigit(c))
             return false;
+    }
 
-    value = v;
+    number = value;
     return true;
 }
 
-bool BigNumber::Init(string v)
+bool BigNumber::Init(string value)
 {
-    return setValue(v);
+    return setNumber(value);
 }
 
 void BigNumber::Read()
 {
-    string v;
-    cout << "Enter number: ";
-    cin >> v;
+    string value;
 
-    while (!Init(v))
+    do
     {
-        cout << "Incorrect number. Try again: ";
-        cin >> v;
-    }
+        cout << "number = ";
+        cin >> value;
+
+    } while (!Init(value));
 }
 
 void BigNumber::Display() const
 {
-    cout << value << endl;
+    cout << "number = " << number << endl;
 }
 
-int BigNumber::Compare(const BigNumber& b) const
+int BigNumber::compare(const BigNumber& b) const
 {
-    if (value.length() > b.value.length()) return 1;
-    if (value.length() < b.value.length()) return -1;
+    if (number.length() > b.number.length()) return 1;
+    if (number.length() < b.number.length()) return -1;
 
-    if (value > b.value) return 1;
-    if (value < b.value) return -1;
+    if (number > b.number) return 1;
+    if (number < b.number) return -1;
 
     return 0;
 }
 
-BigNumber BigNumber::Add(const BigNumber& b) const
+BigNumber BigNumber::add(const BigNumber& b) const
 {
-    string a = value;
-    string c = b.value;
+    string a = number;
+    string c = b.number;
 
-    string result = "";
+    if (a.length() < c.length())
+        swap(a, c);
+
     int carry = 0;
+    string result = "";
 
     int i = a.length() - 1;
     int j = c.length() - 1;
@@ -73,13 +79,72 @@ BigNumber BigNumber::Add(const BigNumber& b) const
     return r;
 }
 
-BigNumber makeBigNumber(string value)
+BigNumber BigNumber::sub(const BigNumber& b) const
+{
+    string a = number;
+    string c = b.number;
+
+    int borrow = 0;
+    string result = "";
+
+    int i = a.length() - 1;
+    int j = c.length() - 1;
+
+    while (i >= 0)
+    {
+        int diff = (a[i] - '0') - borrow;
+
+        if (j >= 0)
+            diff -= (c[j] - '0');
+
+        if (diff < 0)
+        {
+            diff += 10;
+            borrow = 1;
+        }
+        else
+            borrow = 0;
+
+        result = char(diff + '0') + result;
+
+        i--;
+        j--;
+    }
+
+    BigNumber r;
+    r.Init(result);
+    return r;
+}
+
+BigNumber BigNumber::mul(const BigNumber& b) const
+{
+    long long a = stoll(number);
+    long long c = stoll(b.number);
+
+    BigNumber r;
+    r.Init(to_string(a * c));
+
+    return r;
+}
+
+BigNumber BigNumber::div(const BigNumber& b) const
+{
+    long long a = stoll(number);
+    long long c = stoll(b.number);
+
+    BigNumber r;
+    r.Init(to_string(a / c));
+
+    return r;
+}
+
+BigNumber makeBigNumber(string number)
 {
     BigNumber b;
 
-    if (!b.Init(value))
+    if (!b.Init(number))
     {
-        cout << "Incorrect value!" << endl;
+        cout << "Error: wrong number" << endl;
         exit(1);
     }
 

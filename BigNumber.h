@@ -5,24 +5,26 @@ using namespace std;
 class BigNumber
 {
 private:
-    string value;
+    string number;
 
 public:
-    string getValue() const { return value; }
 
-    bool setValue(string v);
+    string getNumber() const { return number; }
 
-    bool Init(string v);
+    bool setNumber(string value);
+
+    bool Init(string number);
 
     void Read();
+
     void Display() const;
 
-    BigNumber Add(const BigNumber& b) const;
-    BigNumber Sub(const BigNumber& b) const;
-    BigNumber Mul(const BigNumber& b) const;
-    BigNumber Div(const BigNumber& b) const;
+    BigNumber add(const BigNumber& b) const;
+    BigNumber sub(const BigNumber& b) const;
+    BigNumber mul(const BigNumber& b) const;
+    BigNumber div(const BigNumber& b) const;
 
-    int Compare(const BigNumber& b) const;
+    int compare(const BigNumber& b) const;
 };
 
-BigNumber makeBigNumber(string value);
+BigNumber makeBigNumber(string number);

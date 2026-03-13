@@ -5,18 +5,39 @@ using namespace std;
 
 int main()
 {
-    BigNumber a, b;
+    BigNumber a;
+    BigNumber b;
 
-    cout << "First number:" << endl;
+    cout << "Enter first number\n";
     a.Read();
 
-    cout << "Second number:" << endl;
+    cout << "Enter second number\n";
     b.Read();
 
-    BigNumber sum = a.Add(b);
+    cout << "\nFirst number:\n";
+    a.Display();
 
-    cout << "Sum: ";
+    cout << "\nSecond number:\n";
+    b.Display();
+
+    BigNumber sum = a.add(b);
+    BigNumber sub = a.sub(b);
+    BigNumber mul = a.mul(b);
+    BigNumber div = a.div(b);
+
+    cout << "\nAdd:\n";
     sum.Display();
+
+    cout << "\nSub:\n";
+    sub.Display();
+
+    cout << "\nMul:\n";
+    mul.Display();
+
+    cout << "\nDiv:\n";
+    div.Display();
+
+    cout << "\nCompare result: " << a.compare(b) << endl;
 
     return 0;
 }
